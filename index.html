@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Jumbled Spelling Challenge</title><meta name="title" content="Jumbled Spelling Challenge"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jumbled Spelling Challenge</title>
+<!-- Pixelated font from Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Press Start 2P', cursive;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--background-color, #000);
+    color: var(--text-color, #fff);
+  }
+
+  header {
+    width: 100%;
+    background-color: var(--header-bg, #000);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    font-size: 2em;
+    margin: 0;
+    color: var(--accent-color, #fff);
+    text-shadow: 0 0 10px var(--accent-color, #fff), 0 0 20px var(--accent-color, #fff);
+    letter-spacing: 2px;
+  }
+
+  #settings-toggle {
+    background: none;
+    border: 2px solid var(--accent-color, #fff);
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 1em;
+    color: var(--accent-color, #fff);
+    transition: background 0.2s, transform 0.2s;
+  }
+  #settings-toggle:hover {
+    background-color: var(--accent-color, #fff);
+    color: #000;
+    transform: scale(1.05);
+  }
+
+  #settings {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    background-color: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    z-index: 1000;
+    max-width: 250px;
+  }
+
+  #settings h2 {
+    margin-top: 0;
+    color: var(--accent-color, #fff);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1em;
+  }
+
+  .setting-group {
+    margin-bottom: 15px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+
+  select, input[type="color"] {
+    width: 100%;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #555;
+  }
+
+  #game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 700px;
+    margin-top: 20px;
+  }
+
+  #level {
+    font-size: 2em;
+    margin-bottom: 10px;
+    font-weight: normal;
+    color: var(--accent-color, #fff);
+  }
+
+  #milestone {
+    margin-top: 10px;
+    font-size: 1.2em;
+    color: yellow;
+    text-shadow: 0 0 5px #000;
+  }
+
+  #question-box {
+    padding: 30px;
+    border: 4px solid var(--accent-color, #fff);
+    border-radius: 15px;
+    background-color: rgba(255,255,255,0.1);
+    box-shadow: 0 0 15px var(--accent-color, #fff);
+    font-size: 1.8em;
+    min-height: 80px;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 1px;
+  }
+
+  #correct-word {
+    font-weight: bold;
+    font-size: 2em;
+    color: var(--accent-color, #fff);
+  }
+
+  #options {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .option-button {
+    background: #222;
+    color: var(--accent-color, #fff);
+    border: 2px solid var(--accent-color, #fff);
+    border-radius: 10px;
+    padding: 12px 24px;
+    margin: 8px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  body.light-mode .option-button {
+    background: #444;
+    color: #fff;
+    border-color: #fff;
+  }
+
+  body.light-mode .option-button:hover {
+    background: #333;
+    color: #fff;
+  }
+
+  body.dark-mode .option-button {
+    background: #eee;
+    color: #000;
+    border-color: #000;
+  }
+
+  body.dark-mode .option-button:hover {
+    background: #ddd;
+    color: #000;
+  }
+
+  #result {
+    margin-top: 30px;
+    font-size: 1.5em;
+  }
+
+  #next-btn {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1em;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--accent-color, #fff);
+    color: #000;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--accent-color, #fff);
+    transition: all 0.2s ease;
+  }
+
+  #next-btn:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.05);
+  }
+</style>
+
+
+
+<header>
+  <h1>Jumbled Spelling Challenge</h1>
+  <div style="display:flex; align-items:center;">
+    <div id="level">Level: 1</div>
+    <button id="settings-toggle">⚙️</button>
+  </div>
+</header>
+
+<div id="settings">
+  <h2>Theme &amp; Colors</h2>
+  <div class="setting-group">
+    <label for="theme-select">Theme Mode</label>
+    <select id="theme-select">
+      <option value="dark">Dark (Black/White)</option>
+      <option value="light">Light (White/Black)</option>
+      <option value="custom">Custom</option>
+    </select>
+  </div>
+  <div class="setting-group" id="color-picker-group" style="display:none;">
+    <label for="primary-color">Primary Color</label>
+    <input type="color" id="primary-color" value="#ffffff">
+    <label for="accent-color-input">Accent Color</label>
+    <input type="color" id="accent-color-input" value="#ffffff">
+    <label for="background-color">Background Color</label>
+    <input type="color" id="background-color" value="#000000">
+    <label for="text-color">Text Color</label>
+    <input type="color" id="text-color" value="#ffffff">
+  </div>
+  <div class="setting-group">
+    <label for="difficulty-select">Difficulty Level</label>
+    <select id="difficulty-select">
+      <option value="1">Easy (Levels 1-7)</option>
+      <option value="8">Medium (Levels 8-14)</option>
+      <option value="15">Expert (Levels 15-20)</option>
+    </select>
+  </div>
+</div>
+
+<div id="game-container">
+  <div id="level">Level: 1</div>
+  <div id="milestone"></div>
+  <div id="question-box">Select the correctly spelled word.</div>
+  <div id="options"></div>
+  <div id="result"></div>
+  <button id="next-btn" style="display:none;" onclick="nextLevel()">Next Level</button>
+</div>
+
+<script>
+const easyWords = [
+  ["friend", "frend", "freind"],
+  ["Wednesday", "Wedsday", "Wednsday"],
+  ["beautiful", "butiful", "byutiful"],
+  ["always", "all ways", "allways"],
+  ["surprise", "suprise", "surpise"],
+  ["favorite", "favrite", "favurit"],
+  ["which", "wich", "hich"]
+];
+
+const mediumWords = [
+  ["separate", "seperate", "seperete"],
+  ["privilege", "privelege", "previlege"],
+  ["necessary", "nesessary", "nececcary"],
+  ["disappear", "disapear", "disapper"],
+  ["environment", "enviroment", "evironment"],
+  ["immediately", "immediatly", "immediatey"],
+  ["rhythm", "rthym", "rhthym"],
+  ["entrepreneur", "entepreneur", "entreprenreur"],
+  ["prejudice", "prejudis", "prejudic"],
+  ["dilemma", "dilemna", "dilimma"]
+];
+
+const expertWords = [
+  ["consensus", "concensus", "consencus"],
+  ["fluorescent", "flourescent", "fluorecsent"],
+  ["troglodyte", "trogodyte", "trogdyte"],
+  ["synechdoche", "synecdoch", "synechedoche"],
+  ["juxtaposition", "jutaxposition", "juxtaposion"],
+  ["existentialism", "existentilism", "existantialism"]
+];
+
+let usedWords = new Set();
+let currentWord = "";
+let level = 1;
+const maxLevel = 20;
+const milestoneLevels = [7, 14, 20];
+
+function getDifficultyCategory(level) {
+  if (level <= 7) return 'easy';
+  if (level <= 14) return 'medium';
+  return 'expert';
+}
+
+let currentDifficulty = getDifficultyCategory(level);
+let currentWordVariants = [];
+
+const themeColors = {
+  dark: {
+    '--background-color': '#000',
+    '--text-color': '#fff',
+    '--header-bg': '#000',
+    '--accent-color': '#fff'
+  },
+  light: {
+    '--background-color': '#fff',
+    '--text-color': '#000',
+    '--header-bg': '#fff',
+    '--accent-color': '#000'
+  },
+  custom: {}
+};
+
+function applyTheme(theme) {
+  let colors = themeColors[theme];
+  if (theme === 'custom') {
+    colors = {
+      '--background-color': document.getElementById('background-color').value,
+      '--text-color': document.getElementById('text-color').value,
+      '--header-bg': theme === 'light' ? '#fff' : '#000',
+      '--accent-color': document.getElementById('accent-color-input').value
+    };
+  }
+  for (const key in colors) {
+    document.documentElement.style.setProperty(key, colors[key]);
+  }
+  document.body.classList.toggle('dark-mode', theme === 'dark');
+  document.body.classList.toggle('light-mode', theme === 'light');
+}
+
+applyTheme('dark');
+
+document.getElementById('settings-toggle').onclick = () => {
+  const s = document.getElementById('settings');
+  s.style.display = s.style.display === 'block' ? 'none' : 'block';
+};
+
+document.getElementById('theme-select').onchange = () => {
+  const theme = document.getElementById('theme-select').value;
+  document.getElementById('color-picker-group').style.display = theme === 'custom' ? 'block' : 'none';
+  applyTheme(theme);
+};
+
+document.getElementById('primary-color').oninput = () => {
+  document.documentElement.style.setProperty('--accent-color', document.getElementById('primary-color').value);
+};
+document.getElementById('accent-color-input').oninput = () => {
+  document.documentElement.style.setProperty('--accent-color', document.getElementById('accent-color-input').value);
+};
+document.getElementById('background-color').oninput = () => {
+  document.documentElement.style.setProperty('--background-color', document.getElementById('background-color').value);
+};
+document.getElementById('text-color').oninput = () => {
+  document.documentElement.style.setProperty('--text-color', document.getElementById('text-color').value);
+};
+
+const difficultyMap = {
+  '1': [1, 7],
+  '8': [8, 14],
+  '15': [15, 20]
+};
+
+let currentRange = difficultyMap['1'];
+
+document.getElementById('difficulty-select').onchange = () => {
+  const val = document.getElementById('difficulty-select').value;
+  currentRange = difficultyMap[val];
+  level = currentRange[0];
+  startLevel();
+};
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function getWordList() {
+  const cat = getDifficultyCategory(level);
+  if (cat === 'easy') return easyWords;
+  if (cat === 'medium') return mediumWords;
+  return expertWords;
+}
+
+function generateWord() {
+  const list = getWordList();
+  const remaining = list.filter(w => !usedWords.has(w[0]));
+  if (remaining.length === 0) {
+    usedWords.clear();
+    remaining.push(...list);
+  }
+  const selected = remaining[Math.floor(Math.random() * remaining.length)];
+  usedWords.add(selected[0]);
+  return selected;
+}
+
+function startLevel() {
+  if (level > maxLevel) {
+    document.getElementById('question-box').innerHTML = "🎉 Congratulations! You've completed all levels! 🎉";
+    document.getElementById('options').innerHTML = "";
+    document.getElementById('result').innerText = "";
+    document.getElementById('level').innerText = "";
+    document.getElementById('milestone').innerText = "";
+    document.getElementById('next-btn').style.display = "none";
+    alert("Congratulations! You have completed the game!");
+    return;
+  }
+
+  currentDifficulty = getDifficultyCategory(level);
+  const wordEntry = generateWord();
+  currentWordVariants = [...wordEntry];
+
+  // Shuffle options
+  const options = [...currentWordVariants];
+  shuffleArray(options);
+
+  // Show question and options
+  document.getElementById('question-box').innerHTML = `Select the correctly spelled word.`;
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = "";
+  options.forEach(w => {
+    const btn = document.createElement('button');
+    btn.className = 'option-button';
+    btn.innerText = w;
+    btn.onclick = () => checkAnswer(w);
+    optionsDiv.appendChild(btn);
+  });
+
+  document.getElementById('result').innerText = "";
+  document.getElementById('question-box').style.backgroundColor = "";
+  document.getElementById('next-btn').style.display = "none";
+  document.getElementById('level').innerText = `Level: ${level}`;
+
+  if (milestoneLevels.includes(level)) {
+    document.getElementById('milestone').innerText = `🎉 Milestone reached!`;
+  } else {
+    document.getElementById('milestone').innerText = "";
+  }
+}
+
+function checkAnswer(selectedWord) {
+  const questionBox = document.getElementById('question-box');
+  const resultDiv = document.getElementById('result');
+
+  questionBox.innerHTML = `Correct spelling: <span id="correct-word">${currentWordVariants[0]}</span>`;
+  const isCorrect = selectedWord === currentWordVariants[0];
+
+  if (isCorrect) {
+    questionBox.style.backgroundColor = "lightgreen";
+    resultDiv.innerText = "✅ Correct!";
+    document.getElementById('next-btn').style.display = 'block';
+  } else {
+    questionBox.style.backgroundColor = "lightcoral";
+    resultDiv.innerText = "❌ Wrong!";
+    setTimeout(startNextWord, 1000);
+  }
+}
+
+function startNextWord() {
+  const wordEntry = generateWord();
+  currentWordVariants = [...wordEntry];
+
+  const options = [...currentWordVariants];
+  shuffleArray(options);
+
+  document.getElementById('question-box').innerHTML = `Select the correctly spelled word.`;
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = "";
+  options.forEach(w => {
+    const btn = document.createElement('button');
+    btn.className = 'option-button';
+    btn.innerText = w;
+    btn.onclick = () => checkAnswer(w);
+    optionsDiv.appendChild(btn);
+  });
+
+  document.getElementById('result').innerText = "";
+  document.getElementById('question-box').style.backgroundColor = "";
+  document.getElementById('next-btn').style.display = "none";
+  document.getElementById('level').innerText = `Level: ${level}`;
+}
+
+function nextLevel() {
+  if (milestoneLevels.includes(level)) {
+    alert(`Milestone! Moving to next level.`);
+  }
+  level++;
+  startLevel();
+}
+
+// Initialize first level
+startLevel();
+
+</script>
+
+<script src="./script.js"></script></body></html>
